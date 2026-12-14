@@ -1,5 +1,7 @@
 # Astronomical Sky
 
+> Aplicación Angular que muestra amanecer, atardecer y datos astronómicos de ciudades de Chile y Sudamérica.
+
 An Angular web application that displays astronomical information for cities in South America, with special emphasis on Chile.
 
 ## Features
