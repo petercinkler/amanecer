@@ -1,0 +1,80 @@
+<div class="sky-data-container">
+  <h1 class="main-title">🌅 Astronomical Sky</h1>
+  <div class="loading" *ngIf="loading">Loading astronomical data...</div>
+  <div class="error" *ngIf="error">{{ error }}</div>
+
+  <div class="city-info" *ngIf="skyData && !loading && !error">
+    <h2>{{ skyData.timezone }}</h2>
+  </div>
+
+  <div class="sun-times">
+    <div class="time-card dawn-card">
+      <div class="icon">🌅</div>
+      <div class="label">Dawn</div>
+      <div class="time">{{ skyData?.dawn }}</div>
+    </div>
+    
+    <div class="time-card sunrise-card">
+      <div class="icon">☀️</div>
+      <div class="label">Sunrise</div>
+      <div class="time">{{ skyData?.sunrise }}</div>
+    </div>
+    
+    <div class="time-card solar-noon-card">
+      <div class="icon">🌞</div>
+      <div class="label">Solar Noon</div>
+      <div class="time">{{ skyData?.solarNoon }}</div>
+    </div>
+    
+    <div class="time-card sunset-card">
+      <div class="icon">🌇</div>
+      <div class="label">Sunset</div>
+      <div class="time">{{ skyData?.sunset }}</div>
+    </div>
+    
+    <div class="time-card dusk-card">
+      <div class="icon">🌆</div>
+      <div class="label">Dusk</div>
+      <div class="time">{{ skyData?.dusk }}</div>
+    </div>
+  </div>
+
+  <div class="day-length">
+    <div class="card">
+      <div class="icon">📏</div>
+      <div class="label">Day Length</div>
+      <div class="value">{{ skyData?.dayLength }}</div>
+    </div>
+  </div>
+
+  <div class="moon-section">
+    <div class="card">
+      <div class="label">Moon Phase</div>
+      <div class="moon-info">
+        <span class="phase">{{ skyData?.moonPhase }} (moon)</span>
+        <span class="illumination">{{ skyData?.moonIllumination }}% illuminated</span>
+      </div>
+      <div class="moon-times">
+        <span>Rise: {{ skyData?.moonrise }}</span>
+        <span>Set: {{ skyData?.moonset }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="planets-section">
+    <h3>🪐 Planetary Positions</h3>
+    <div class="planets-grid">
+      <div class="planet" *ngFor="let planet of ['mercury', 'venus', 'mars', 'jupiter', 'saturn']">
+        <div class="planet-emoji">{{ getPlanetaryEmoji(planet) }}</div>
+        <div class="planet-name">{{ planet | uppercase }}</div>
+        <div class="planet-position">{{ skyData?.planetaryPositions[planet] }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="refresh-btn" (click)="refreshData()" [disabled]="loading">
+      🔄 Refresh Data
+    </button>
+  </div>
+</div>

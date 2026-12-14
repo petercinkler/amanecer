@@ -1,0 +1,12 @@
+<div class="container">
+  <div class="layout-wrapper">
+    <div class="sidebar">
+      <h2 class="sidebar-title">🌅 Sky</h2>
+      <app-city-selector class="compact-selector" (citySelected)="citySelected($event)"></app-city-selector>
+    </div>
+    
+    <div class="main-content" *ngIf="selectedCityId">
+      <app-sky-data [selectedCityId]="selectedCityId"></app-sky-data>
+    </div>
+  </div>
+</div>

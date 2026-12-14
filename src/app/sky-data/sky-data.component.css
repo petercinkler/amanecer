@@ -1,0 +1,211 @@
+.sky-data-container {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  margin-top: 20px;
+}
+
+.loading {
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+.error {
+  color: #ff6b6b;
+  text-align: center;
+  padding: 10px;
+  background: rgba(255, 107, 107, 0.2);
+  border-radius: 5px;
+}
+
+.city-info h2 {
+  color: #e94560;
+  margin-bottom: 20px;
+}
+
+.sun-times {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.time-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.time-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.time-card .icon {
+  font-size: 2em;
+  margin-bottom: 5px;
+}
+
+.time-card .label {
+  color: #a0a0a0;
+  font-size: 0.85em;
+  margin-bottom: 5px;
+}
+
+.time-card .time {
+  color: #fff;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.dawn-card .icon { color: #ffd700; }
+.sunrise-card .icon { color: #ff6b6b; }
+.solar-noon-card .icon { color: #fff; }
+.sunset-card .icon { color: #ff6b6b; }
+.dusk-card .icon { color: #4ecdc4; }
+
+.day-length {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.day-length .icon {
+  font-size: 1.5em;
+}
+
+.day-length .label {
+  color: #a0a0a0;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.day-length .value {
+  color: #fff;
+  font-size: 1.8em;
+  font-weight: bold;
+}
+
+.moon-section {
+  background: rgba(78, 205, 196, 0.15);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.moon-section .label {
+  color: #4ecdc4;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.moon-info {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.phase {
+  color: #fff;
+  font-size: 1.3em;
+  font-weight: bold;
+}
+
+.illumination {
+  color: #ffd700;
+}
+
+.moon-times {
+  color: #a0a0a0;
+  font-size: 0.9em;
+}
+
+.planets-section {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.planets-section h3 {
+  color: #e94560;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.planets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 15px;
+}
+
+.planet {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.planet:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.planet-emoji {
+  font-size: 1.5em;
+  margin-bottom: 5px;
+}
+
+.planet-name {
+  color: #a0a0a0;
+  font-size: 0.8em;
+  margin-bottom: 5px;
+}
+
+.planet-position {
+  color: #fff;
+  font-size: 0.75em;
+}
+
+.actions {
+  text-align: center;
+}
+
+.refresh-btn {
+  background: #e94560;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background: #ff6b8b;
+  transform: translateY(-2px);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .sun-times {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .planets-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

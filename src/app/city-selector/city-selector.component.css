@@ -1,0 +1,175 @@
+.city-selector-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: #1a5276;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.tab-btn {
+  padding: 8px 18px;
+  font-size: 0.95rem;
+  border: none;
+  background: #ecf0f1;
+  color: #2c3e50;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+  background: #3498db;
+  color: white;
+}
+
+.tab-btn:hover:not(.active) {
+  background: #bdc3c7;
+}
+
+.city-list {
+  margin-bottom: 15px;
+}
+
+.city-category {
+  margin-bottom: 15px;
+}
+
+.city-category h2 {
+  color: #2980b9;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.city-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  margin: 5px 0;
+  background: white;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.city-item:hover {
+  background: #f5f7fa;
+  border-color: #3498db;
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.2);
+  transform: translateX(5px);
+}
+
+.city-info h3 {
+  margin: 0 0 5px 0;
+  color: #2c3e50;
+}
+
+.city-info p {
+  margin: 3px 0;
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.coordinates {
+  font-size: 0.85rem;
+  color: #95a5a6;
+}
+
+.city-icon {
+  font-size: 1.5rem;
+  margin-left: 15px;
+}
+
+.selected-city {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 4px solid #27ae60;
+}
+
+.selected-city h2 {
+  margin-top: 0;
+  color: #27ae60;
+}
+
+.selected-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.selected-name {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #1a5276;
+}
+
+.selected-country {
+  font-size: 1.2rem;
+  color: #7f8c8d;
+}
+
+.refresh-btn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.refresh-btn:hover {
+  background: #219a52;
+}
+
+@media (max-width: 768px) {
+  .city-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .city-icon {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+}
+
+.compact-selector {
+  max-width: 300px;
+}
+
+.compact-selector h1 {
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.compact-selector .tabs {
+  margin-bottom: 10px;
+}
+
+.compact-selector .city-category h2 {
+  font-size: 1.1rem;
+}

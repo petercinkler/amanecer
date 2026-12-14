@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+.angular/
+out-tsc/
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+.vscode/
+.idea/
