@@ -10,11 +10,11 @@ Aplicación Angular que muestra amanecer, atardecer y datos astronómicos de ciu
   - Anochecer
   - Duración del día
   - Fase lunar, porcentaje iluminado, salida y puesta de la luna
-  - Posiciones planetarias (por ahora, valores de ejemplo)
+  - Posiciones planetarias: si cada planeta está en el cielo matutino o vespertino, su constelación, su distancia al Sol y su altura y dirección actuales sobre el horizonte
   - Mediodía solar
 - Interfaz en español e inglés: el idioma se elige según el navegador y se puede cambiar con el botón ES / EN
 
-Los datos del sol y la luna se calculan con la biblioteca [SunCalc](https://github.com/mourner/suncalc).
+Los datos del sol, la luna y los planetas se calculan con la biblioteca [Astronomy Engine](https://github.com/cosinekitty/astronomy), con una precisión de alrededor de un minuto en las horas de salida y puesta.
 
 ## Primeros pasos
 
@@ -65,13 +65,12 @@ src/
 │       ├── sky-data.component.ts
 │       ├── sky-data.component.html
 │       ├── sky-data.component.css
-│       └── sky-data.service.ts   # Cálculos del sol y la luna
+│       └── sky-data.service.ts   # Cálculos del sol, la luna y los planetas
 └── index.html
 ```
 
 ## Mejoras planificadas
 
-- Posiciones planetarias reales
 - Pruebas end-to-end
 - Modo claro / oscuro
 - Mapa de la ciudad seleccionada
