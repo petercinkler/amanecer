@@ -13,7 +13,7 @@ export type Visibility = 'morning' | 'evening' | 'nearSun';
 export interface PlanetPosition {
   visibility: Visibility;
   elongation: number;    // angle from the Sun, degrees
-  constellation: string; // IAU name, e.g. "Sagittarius"
+  constellation: { symbol: string; name: string }; // IAU abbreviation and Latin name, e.g. Sgr / Sagittarius
   altitude: number;      // degrees above the city's horizon right now (negative = below)
   azimuth: number;       // compass bearing, degrees (0 = north, 90 = east)
 }
@@ -107,12 +107,13 @@ export class SkyDataService {
       const j2000 = Equator(body, now, observer, false, true);
       const ofDate = Equator(body, now, observer, true, true);
       const horizon = Horizon(now, observer, ofDate.ra, ofDate.dec, 'normal');
+      const constellation = Constellation(j2000.ra, j2000.dec);
       result[planet] = {
         visibility: elongation.elongation < MIN_VISIBLE_ELONGATION
           ? 'nearSun'
           : elongation.visibility as 'morning' | 'evening',
         elongation: Math.round(elongation.elongation),
-        constellation: Constellation(j2000.ra, j2000.dec).name,
+        constellation: { symbol: constellation.symbol, name: constellation.name },
         altitude: Math.round(horizon.altitude),
         azimuth: Math.round(horizon.azimuth)
       };

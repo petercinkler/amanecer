@@ -40,6 +40,9 @@ const en = {
   compass: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'],
   regions: { central: 'Central', north: 'North', south: 'South', west: 'West' } as Record<string, string>,
   countries: {} as Record<string, string>,
+  // Keyed by IAU abbreviation. English uses the Latin names from astronomy-engine,
+  // apart from these three, which the library misspells.
+  constellations: { Ant: 'Antlia', Boo: 'Boötes', Cam: 'Camelopardalis' } as Record<string, string>,
   hemispheres: { N: 'N', S: 'S', E: 'E', W: 'W' }
 };
 
@@ -82,6 +85,27 @@ const es: Dictionary = {
   compass: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'],
   regions: { central: 'Centro', north: 'Norte', south: 'Sur', west: 'Oeste' },
   countries: { Peru: 'Perú', Brazil: 'Brasil' },
+  // Keyed by IAU abbreviation; with an article where Spanish uses one ("en la Ballena", "en Leo")
+  constellations: {
+    And: 'Andrómeda', Ant: 'la Máquina Neumática', Aps: 'el Ave del Paraíso', Aql: 'el Águila',
+    Aqr: 'Acuario', Ara: 'el Altar', Ari: 'Aries', Aur: 'Auriga', Boo: 'el Boyero', CMa: 'el Can Mayor',
+    CMi: 'el Can Menor', CVn: 'los Perros de Caza', Cae: 'el Cincel', Cam: 'la Jirafa', Cap: 'Capricornio',
+    Car: 'la Quilla', Cas: 'Casiopea', Cen: 'Centauro', Cep: 'Cefeo', Cet: 'la Ballena', Cha: 'el Camaleón',
+    Cir: 'el Compás', Cnc: 'Cáncer', Col: 'la Paloma', Com: 'la Cabellera de Berenice',
+    CrA: 'la Corona Austral', CrB: 'la Corona Boreal', Crt: 'la Copa', Cru: 'la Cruz del Sur',
+    Crv: 'el Cuervo', Cyg: 'el Cisne', Del: 'el Delfín', Dor: 'el Dorado', Dra: 'el Dragón',
+    Equ: 'el Caballo Menor', Eri: 'Erídano', For: 'el Horno', Gem: 'Géminis', Gru: 'la Grulla',
+    Her: 'Hércules', Hor: 'el Reloj', Hya: 'la Hidra', Hyi: 'la Hidra Macho', Ind: 'el Indio',
+    LMi: 'el León Menor', Lac: 'el Lagarto', Leo: 'Leo', Lep: 'la Liebre', Lib: 'Libra', Lup: 'el Lobo',
+    Lyn: 'el Lince', Lyr: 'la Lira', Men: 'la Mesa', Mic: 'el Microscopio', Mon: 'el Unicornio',
+    Mus: 'la Mosca', Nor: 'la Escuadra', Oct: 'el Octante', Oph: 'Ofiuco', Ori: 'Orión', Pav: 'el Pavo',
+    Peg: 'Pegaso', Per: 'Perseo', Phe: 'el Fénix', Pic: 'el Pintor', PsA: 'el Pez Austral', Psc: 'Piscis',
+    Pup: 'la Popa', Pyx: 'la Brújula', Ret: 'el Retículo', Scl: 'el Escultor', Sco: 'Escorpio',
+    Sct: 'el Escudo', Ser: 'la Serpiente', Sex: 'el Sextante', Sge: 'la Flecha', Sgr: 'Sagitario',
+    Tau: 'Tauro', Tel: 'el Telescopio', TrA: 'el Triángulo Austral', Tri: 'el Triángulo', Tuc: 'el Tucán',
+    UMa: 'la Osa Mayor', UMi: 'la Osa Menor', Vel: 'la Vela', Vir: 'Virgo', Vol: 'el Pez Volador',
+    Vul: 'la Zorra'
+  },
   hemispheres: { N: 'N', S: 'S', E: 'E', W: 'O' }
 };
 
@@ -131,6 +155,11 @@ export class I18nService {
 
   region(region: string): string {
     return this.dict.regions[region.toLowerCase()] ?? region;
+  }
+
+  // symbol: IAU abbreviation such as "Cet"; latinName: fallback, such as "Cetus"
+  constellation(symbol: string, latinName: string): string {
+    return this.dict.constellations[symbol] ?? latinName;
   }
 
   country(country: string): string {
