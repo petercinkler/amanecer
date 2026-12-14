@@ -4,7 +4,8 @@
   <div class="error" *ngIf="error">{{ i18n.t(error) }}</div>
 
   <div class="city-info" *ngIf="skyData && !loading && !error">
-    <h2>{{ skyData.timezone }}</h2>
+    <h2>{{ skyData.cityName }}, {{ i18n.country(skyData.country) }}</h2>
+    <p class="timezone">{{ skyData.timezone }}</p>
     <p class="date">{{ i18n.date(skyData.localDate.year, skyData.localDate.month, skyData.localDate.day) }}</p>
   </div>
 

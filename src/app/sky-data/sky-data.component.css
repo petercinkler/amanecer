@@ -212,9 +212,15 @@
   }
 }
 
+.city-info .timezone {
+  color: #a0a0a0;
+  font-size: 0.9em;
+  margin: -5px 0 4px;
+}
+
 .city-info .date {
   color: #a0a0a0;
-  margin: -5px 0 15px;
+  margin: 0 0 15px;
 }
 
 .planet-detail {
