@@ -68,7 +68,14 @@
       <div class="planet" *ngFor="let planet of planets">
         <div class="planet-emoji">{{ getPlanetaryEmoji(planet) }}</div>
         <div class="planet-name">{{ i18n.planet(planet) | uppercase }}</div>
-        <div class="planet-position">{{ skyData ? i18n.visibility(skyData.planetaryPositions[planet]) : '' }}</div>
+        <ng-container *ngIf="skyData?.planetaryPositions?.[planet] as pos">
+          <div class="planet-position">{{ i18n.visibility(pos.visibility) }}</div>
+          <div class="planet-detail">{{ i18n.t('inConstellation', { name: pos.constellation }) }}</div>
+          <div class="planet-detail">{{ i18n.t('fromSun', { deg: pos.elongation }) }}</div>
+          <div class="planet-detail">{{ pos.altitude >= 0
+            ? i18n.t('altitudeNow', { alt: pos.altitude, dir: i18n.direction(pos.azimuth) })
+            : i18n.t('belowHorizon') }}</div>
+        </ng-container>
       </div>
     </div>
   </div>

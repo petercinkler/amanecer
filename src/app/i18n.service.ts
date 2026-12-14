@@ -29,12 +29,17 @@ const en = {
     moonrise: 'Rise',
     moonset: 'Set',
     planetaryPositions: 'Planetary Positions',
+    inConstellation: 'in {name}',
+    fromSun: '{deg}° from the Sun',
+    altitudeNow: 'Now {alt}° high, {dir}',
+    belowHorizon: 'Below the horizon now',
     language: 'Language'
   },
   phases: ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous',
            'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'],
   planets: { mercury: 'Mercury', venus: 'Venus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn' } as Record<string, string>,
-  visibility: { morning: 'Morning', evening: 'Evening', daytime: 'Daytime' } as Record<string, string>,
+  visibility: { morning: 'Morning sky', evening: 'Evening sky', nearSun: 'Lost in the Sun’s glare' } as Record<string, string>,
+  compass: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'],
   regions: { central: 'Central', north: 'North', south: 'South', west: 'West' } as Record<string, string>,
   countries: {} as Record<string, string>,
   hemispheres: { N: 'N', S: 'S', E: 'E', W: 'W' }
@@ -68,12 +73,17 @@ const es: Dictionary = {
     moonrise: 'Salida',
     moonset: 'Puesta',
     planetaryPositions: 'Posiciones planetarias',
+    inConstellation: 'en {name}',
+    fromSun: 'a {deg}° del Sol',
+    altitudeNow: 'Ahora a {alt}° de altura, {dir}',
+    belowHorizon: 'Bajo el horizonte ahora',
     language: 'Idioma'
   },
   phases: ['Luna nueva', 'Luna creciente', 'Cuarto creciente', 'Gibosa creciente',
            'Luna llena', 'Gibosa menguante', 'Cuarto menguante', 'Luna menguante'],
   planets: { mercury: 'Mercurio', venus: 'Venus', mars: 'Marte', jupiter: 'Júpiter', saturn: 'Saturno' },
-  visibility: { morning: 'Matutino', evening: 'Vespertino', daytime: 'Diurno' },
+  visibility: { morning: 'Cielo matutino', evening: 'Cielo vespertino', nearSun: 'Oculto por el brillo del Sol' },
+  compass: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'],
   regions: { central: 'Centro', north: 'Norte', south: 'Sur', west: 'Oeste' },
   countries: { Peru: 'Perú', Brazil: 'Brasil' },
   hemispheres: { N: 'N', S: 'S', E: 'E', W: 'O' }
@@ -118,6 +128,11 @@ export class I18nService {
     return this.dict.visibility[id] ?? id;
   }
 
+  // Compass direction for an azimuth in degrees (0 = north, 90 = east)
+  direction(azimuth: number): string {
+    return this.dict.compass[Math.round(azimuth / 45) % 8];
+  }
+
   region(region: string): string {
     return this.dict.regions[region.toLowerCase()] ?? region;
   }
@@ -133,9 +148,10 @@ export class I18nService {
     return `Lat: ${num(latitude)}° ${latitude < 0 ? h.S : h.N}, Lon: ${num(longitude)}° ${longitude < 0 ? h.W : h.E}`;
   }
 
-  // English: "6:28 am"; Spanish (Chile): "06:28"
-  time(date: Date | undefined, timeZone: string): string {
-    if (!date) return '—';
+  // English: "6:28 am"; Spanish (Chile): "06:28". Rounded to the nearest minute.
+  time(exact: Date | undefined, timeZone: string): string {
+    if (!exact) return '—';
+    const date = new Date(Math.round(exact.getTime() / 60000) * 60000);
     if (this.lang() === 'es') {
       return date.toLocaleTimeString(this.locale, { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     }

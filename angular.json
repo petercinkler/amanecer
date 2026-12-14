@@ -31,10 +31,7 @@
             "styles": [
               "src/styles.css"
             ],
-            "scripts": [],
-            "allowedCommonJsDependencies": [
-              "suncalc"
-            ]
+            "scripts": []
           },
           "configurations": {
             "production": {

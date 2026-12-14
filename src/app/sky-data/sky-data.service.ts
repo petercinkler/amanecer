@@ -1,8 +1,21 @@
 import { Injectable } from '@angular/core';
-import * as SunCalc from 'suncalc';
+import {
+  AstroTime, Body, Constellation, Elongation, Equator, Horizon, Illumination,
+  MoonPhase, Observer, SearchAltitude, SearchHourAngle, SearchRiseSet
+} from 'astronomy-engine';
 
 export type Planet = 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn';
-export type Visibility = 'morning' | 'evening' | 'daytime';
+
+// 'nearSun' when the planet is too close to the Sun in the sky to be seen
+export type Visibility = 'morning' | 'evening' | 'nearSun';
+
+export interface PlanetPosition {
+  visibility: Visibility;
+  elongation: number;    // angle from the Sun, degrees
+  constellation: string; // IAU name, e.g. "Sagittarius"
+  altitude: number;      // degrees above the city's horizon right now (negative = below)
+  azimuth: number;       // compass bearing, degrees (0 = north, 90 = east)
+}
 
 // Raw values; the page formats them for the chosen language.
 // A missing time means the event doesn't happen that local day.
@@ -19,7 +32,7 @@ export interface SkyData {
   moonIllumination: number; // percent
   moonrise?: Date;
   moonset?: Date;
-  planetaryPositions: Record<Planet, Visibility>;
+  planetaryPositions: Record<Planet, PlanetPosition>;
 }
 
 export interface CityData {
@@ -30,8 +43,21 @@ export interface CityData {
   timezone: string;
 }
 
-const HOUR_MS = 60 * 60 * 1000;
-const DAY_MS = 24 * HOUR_MS;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Civil twilight: the Sun 6° below the horizon
+const CIVIL_TWILIGHT_ALTITUDE = -6;
+
+// Closer to the Sun than this, a planet is lost in the Sun's glare
+const MIN_VISIBLE_ELONGATION = 15;
+
+const PLANET_BODIES: Record<Planet, Body> = {
+  mercury: Body.Mercury,
+  venus: Body.Venus,
+  mars: Body.Mars,
+  jupiter: Body.Jupiter,
+  saturn: Body.Saturn
+};
 
 @Injectable({
   providedIn: 'root'
@@ -62,40 +88,40 @@ export class SkyDataService {
 
   calculateSkyData(cityId: string, now: Date = new Date()): SkyData {
     const city = this.getCityById(cityId) ?? this.cities[0];
-    const { latitude: lat, longitude: lon, timezone } = city;
+    const { latitude, longitude, timezone } = city;
+    const observer = new Observer(latitude, longitude, 0);
 
     // The city's current calendar day, and that day's local midnight as an instant
     const { year, month, day } = this.localDateParts(now, timezone);
     const midnightGuess = Date.UTC(year, month - 1, day);
-    const localMidnight = midnightGuess - this.tzOffsetMs(new Date(midnightGuess), timezone);
+    const start = new Date(midnightGuess - this.tzOffsetMs(new Date(midnightGuess), timezone));
+    const end = start.getTime() + DAY_MS;
 
-    // SunCalc picks the solar transit nearest the given instant, so ask around local solar noon
-    const solarNoonGuess = new Date(Date.UTC(year, month - 1, day, 12) - (lon / 15) * HOUR_MS);
-    const sun = SunCalc.getTimes(solarNoonGuess, lat, lon);
+    // First event of each kind within the local day; undefined if there is none
+    const inDay = (t: AstroTime | null) => (t && t.date.getTime() < end ? t.date : undefined);
+    const riseSet = (body: Body, direction: 1 | -1) => inDay(SearchRiseSet(body, observer, direction, start, 1));
 
-    const moon = SunCalc.getMoonIllumination(now);
-    const { rise: moonrise, set: moonset } = this.moonTimes(localMidnight, lat, lon);
-
-    const sunrise = this.valid(sun.sunrise);
-    const sunset = this.valid(sun.sunset);
+    const sunrise = riseSet(Body.Sun, 1);
+    const sunset = riseSet(Body.Sun, -1);
+    const solarNoon = inDay(SearchHourAngle(Body.Sun, observer, 0, start).time);
 
     return {
       timezone,
       localDate: { year, month, day },
-      dawn: this.valid(sun.dawn),
+      dawn: inDay(SearchAltitude(Body.Sun, observer, 1, start, 1, CIVIL_TWILIGHT_ALTITUDE)),
       sunrise,
-      solarNoon: this.valid(sun.solarNoon),
+      solarNoon,
       sunset,
-      dusk: this.valid(sun.dusk),
-      dayLengthMinutes: sunrise && sunset
+      dusk: inDay(SearchAltitude(Body.Sun, observer, -1, start, 1, CIVIL_TWILIGHT_ALTITUDE)),
+      dayLengthMinutes: sunrise && sunset && sunset > sunrise
         ? Math.round((sunset.getTime() - sunrise.getTime()) / 60000)
         : undefined,
-      // SunCalc phase: 0 = new, 0.25 = first quarter, 0.5 = full, 0.75 = last quarter
-      moonPhaseIndex: Math.round(moon.phase * 8) % 8,
-      moonIllumination: Math.round(moon.fraction * 100),
-      moonrise,
-      moonset,
-      planetaryPositions: this.getPlanetaryPositions()
+      // MoonPhase: 0° = new, 90° = first quarter, 180° = full, 270° = last quarter
+      moonPhaseIndex: Math.round(MoonPhase(now) / 45) % 8,
+      moonIllumination: Math.round(Illumination(Body.Moon, now).phase_fraction * 100),
+      moonrise: riseSet(Body.Moon, 1),
+      moonset: riseSet(Body.Moon, -1),
+      planetaryPositions: this.planetPositions(observer, now)
     };
   }
 
@@ -111,25 +137,25 @@ export class SkyDataService {
     return this.getCityById(cityId)?.timezone ?? 'UTC';
   }
 
-  // First moonrise and moonset within the city's local day [midnight, midnight + 24h).
-  // SunCalc.getMoonTimes works per UTC day, so check the UTC days that overlap it.
-  private moonTimes(localMidnight: number, lat: number, lon: number): { rise?: Date; set?: Date } {
-    const end = localMidnight + DAY_MS;
-    const inDay = (d?: Date) => !!d && d.getTime() >= localMidnight && d.getTime() < end;
-    const rises: Date[] = [];
-    const sets: Date[] = [];
-    for (let t = localMidnight - DAY_MS; t <= end; t += DAY_MS) {
-      const times = SunCalc.getMoonTimes(new Date(t), lat, lon, true);
-      if (inDay(times.rise)) rises.push(times.rise);
-      if (inDay(times.set)) sets.push(times.set);
+  private planetPositions(observer: Observer, now: Date): Record<Planet, PlanetPosition> {
+    const result = {} as Record<Planet, PlanetPosition>;
+    for (const [planet, body] of Object.entries(PLANET_BODIES) as [Planet, Body][]) {
+      const elongation = Elongation(body, now);
+      // Where it is among the stars (J2000), and where it is in this city's sky right now
+      const j2000 = Equator(body, now, observer, false, true);
+      const ofDate = Equator(body, now, observer, true, true);
+      const horizon = Horizon(now, observer, ofDate.ra, ofDate.dec, 'normal');
+      result[planet] = {
+        visibility: elongation.elongation < MIN_VISIBLE_ELONGATION
+          ? 'nearSun'
+          : elongation.visibility as 'morning' | 'evening',
+        elongation: Math.round(elongation.elongation),
+        constellation: Constellation(j2000.ra, j2000.dec).name,
+        altitude: Math.round(horizon.altitude),
+        azimuth: Math.round(horizon.azimuth)
+      };
     }
-    const first = (ds: Date[]) => ds.sort((a, b) => a.getTime() - b.getTime())[0];
-    return { rise: first(rises), set: first(sets) };
-  }
-
-  // SunCalc returns an invalid Date when an event doesn't occur (e.g. no twilight end near the poles)
-  private valid(date: Date | undefined): Date | undefined {
-    return date && !isNaN(date.getTime()) ? date : undefined;
+    return result;
   }
 
   private localDateParts(date: Date, timeZone: string): { year: number; month: number; day: number } {
@@ -150,16 +176,5 @@ export class SkyDataService {
     const get = (type: string) => Number(parts.find(p => p.type === type)?.value);
     const wallClock = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
     return wallClock - Math.floor(date.getTime() / 1000) * 1000;
-  }
-
-  private getPlanetaryPositions(): Record<Planet, Visibility> {
-    // Placeholder: SunCalc only covers the Sun and Moon
-    return {
-      mercury: 'morning',
-      venus: 'evening',
-      mars: 'morning',
-      jupiter: 'daytime',
-      saturn: 'morning'
-    };
   }
 }
