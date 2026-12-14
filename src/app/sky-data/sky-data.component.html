@@ -5,6 +5,7 @@
 
   <div class="city-info" *ngIf="skyData && !loading && !error">
     <h2>{{ skyData.timezone }}</h2>
+    <p class="date">{{ skyData.date }}</p>
   </div>
 
   <div class="sun-times">
@@ -51,7 +52,7 @@
     <div class="card">
       <div class="label">Moon Phase</div>
       <div class="moon-info">
-        <span class="phase">{{ skyData?.moonPhase }} (moon)</span>
+        <span class="phase">{{ skyData?.moonPhase }}</span>
         <span class="illumination">{{ skyData?.moonIllumination }}% illuminated</span>
       </div>
       <div class="moon-times">

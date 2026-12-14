@@ -1,26 +1,5 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { SkyDataService } from './sky-data.service';
-
-interface SkyData {
-  dawn: string;
-  sunrise: string;
-  sunset: string;
-  dusk: string;
-  dayLength: string;
-  moonPhase: string;
-  moonIllumination: number;
-  moonrise: string;
-  moonset: string;
-  planetaryPositions: {
-    mercury: string;
-    venus: string;
-    mars: string;
-    jupiter: string;
-    saturn: string;
-  };
-  solarNoon: string;
-  timezone: string;
-}
+import { SkyData, SkyDataService } from './sky-data.service';
 
 @Component({
   selector: 'app-sky-data',
