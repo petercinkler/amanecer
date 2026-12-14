@@ -75,6 +75,12 @@ h1 {
   transform: translateX(5px);
 }
 
+.city-item.active {
+  border-color: #27ae60;
+  border-left: 4px solid #27ae60;
+  background: #f0faf4;
+}
+
 .city-info h3 {
   margin: 0 0 5px 0;
   color: #2c3e50;
@@ -94,51 +100,6 @@ h1 {
 .city-icon {
   font-size: 1.5rem;
   margin-left: 15px;
-}
-
-.selected-city {
-  background: #f8f9fa;
-  padding: 20px;
-  border-radius: 10px;
-  border-left: 4px solid #27ae60;
-}
-
-.selected-city h2 {
-  margin-top: 0;
-  color: #27ae60;
-}
-
-.selected-info {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin: 15px 0;
-}
-
-.selected-name {
-  font-size: 1.8rem;
-  font-weight: bold;
-  color: #1a5276;
-}
-
-.selected-country {
-  font-size: 1.2rem;
-  color: #7f8c8d;
-}
-
-.refresh-btn {
-  padding: 10px 20px;
-  font-size: 1rem;
-  background: #27ae60;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.refresh-btn:hover {
-  background: #219a52;
 }
 
 @media (max-width: 768px) {

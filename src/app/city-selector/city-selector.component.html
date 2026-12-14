@@ -9,7 +9,8 @@
   <div class="city-list">
     <div class="city-category" *ngIf="chileSelected">
       <h2>{{ i18n.t('chileanCities') }}</h2>
-      <div class="city-item" *ngFor="let city of chileCities" (click)="selectCity(city.id)">
+      <div class="city-item" *ngFor="let city of chileCities" [class.active]="city.id === selectedCity?.id"
+           [attr.aria-current]="city.id === selectedCity?.id" (click)="selectCity(city.id)">
         <div class="city-info">
           <h3>{{ city.name }}</h3>
           <p>{{ i18n.region(city.region) }}</p>
@@ -21,7 +22,8 @@
 
     <div class="city-category" *ngIf="!chileSelected">
       <h2>{{ i18n.t('southAmericanCities') }}</h2>
-      <div class="city-item" *ngFor="let city of otherCities" (click)="selectCity(city.id)">
+      <div class="city-item" *ngFor="let city of otherCities" [class.active]="city.id === selectedCity?.id"
+           [attr.aria-current]="city.id === selectedCity?.id" (click)="selectCity(city.id)">
         <div class="city-info">
           <h3>{{ city.name }}</h3>
           <p>{{ i18n.country(city.country) }} - {{ i18n.region(city.region) }}</p>
@@ -30,15 +32,5 @@
         <div class="city-icon">📍</div>
       </div>
     </div>
-  </div>
-
-  <div class="selected-city" *ngIf="selectedCity">
-    <h2>{{ i18n.t('selectedCity') }}</h2>
-    <div class="selected-info">
-      <span class="selected-name">{{ selectedCity.name }}</span>
-      <span class="selected-country">{{ i18n.country(selectedCity.country) }}</span>
-    </div>
-    <p>{{ i18n.t('timezone') }}: {{ selectedCity.timezone }}</p>
-    <button class="refresh-btn" (click)="selectCity(selectedCity.id)">🔄 {{ i18n.t('refresh') }}</button>
   </div>
 </div>
