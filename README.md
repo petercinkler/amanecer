@@ -56,6 +56,7 @@ src/
 ├── app/
 │   ├── app.component.ts          # Componente principal
 │   ├── app.module.ts             # Módulo principal
+│   ├── cities.ts                 # Lista de ciudades (nombre, país, región, coordenadas, zona horaria)
 │   ├── i18n.service.ts           # Traducciones (español / inglés) y formato de fechas y horas
 │   ├── city-selector/            # Componente de selección de ciudad
 │   │   ├── city-selector.component.ts

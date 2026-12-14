@@ -3,6 +3,7 @@ import {
   AstroTime, Body, Constellation, Elongation, Equator, Horizon, Illumination,
   MoonPhase, Observer, SearchAltitude, SearchHourAngle, SearchRiseSet
 } from 'astronomy-engine';
+import { CITIES, findCity } from '../cities';
 
 export type Planet = 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn';
 
@@ -37,15 +38,6 @@ export interface SkyData {
   planetaryPositions: Record<Planet, PlanetPosition>;
 }
 
-export interface CityData {
-  id: string;
-  name: string;
-  country: string; // English name; translated for display
-  latitude: number;
-  longitude: number;
-  timezone: string;
-}
-
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 // Civil twilight: the Sun 6° below the horizon
@@ -66,31 +58,8 @@ const PLANET_BODIES: Record<Planet, Body> = {
   providedIn: 'root'
 })
 export class SkyDataService {
-  private cities: CityData[] = [
-    { id: 'santiago', name: 'Santiago', country: 'Chile', latitude: -33.4489, longitude: -70.6693, timezone: 'America/Santiago' },
-    { id: 'valparaiso', name: 'Valparaíso', country: 'Chile', latitude: -33.0472, longitude: -71.6127, timezone: 'America/Santiago' },
-    { id: 'viña-del-mar', name: 'Viña del Mar', country: 'Chile', latitude: -33.0251, longitude: -71.5547, timezone: 'America/Santiago' },
-    { id: 'concepción', name: 'Concepción', country: 'Chile', latitude: -36.8200, longitude: -73.0444, timezone: 'America/Santiago' },
-    { id: 'antofagasta', name: 'Antofagasta', country: 'Chile', latitude: -23.6527, longitude: -70.3950, timezone: 'America/Santiago' },
-    { id: 'puerto-montt', name: 'Puerto Montt', country: 'Chile', latitude: -41.4693, longitude: -72.9474, timezone: 'America/Santiago' },
-    { id: 'punta-arenas', name: 'Punta Arenas', country: 'Chile', latitude: -53.0665, longitude: -70.8680, timezone: 'America/Punta_Arenas' },
-    { id: 'calama', name: 'Calama', country: 'Chile', latitude: -22.4500, longitude: -68.9333, timezone: 'America/Santiago' },
-    { id: 'temuco', name: 'Temuco', country: 'Chile', latitude: -38.7396, longitude: -72.5682, timezone: 'America/Santiago' },
-    { id: 'arica', name: 'Arica', country: 'Chile', latitude: -18.4746, longitude: -70.2979, timezone: 'America/Santiago' },
-    { id: 'lima', name: 'Lima', country: 'Peru', latitude: -12.0464, longitude: -77.0428, timezone: 'America/Lima' },
-    { id: 'bogotá', name: 'Bogotá', country: 'Colombia', latitude: 4.7110, longitude: -74.0721, timezone: 'America/Bogota' },
-    { id: 'são-paulo', name: 'São Paulo', country: 'Brazil', latitude: -23.5505, longitude: -46.6333, timezone: 'America/Sao_Paulo' },
-    { id: 'rio-de-janeiro', name: 'Rio de Janeiro', country: 'Brazil', latitude: -22.9068, longitude: -43.1729, timezone: 'America/Sao_Paulo' },
-    { id: 'buenos-aires', name: 'Buenos Aires', country: 'Argentina', latitude: -34.6037, longitude: -58.3816, timezone: 'America/Argentina/Buenos_Aires' },
-    { id: 'montevideo', name: 'Montevideo', country: 'Uruguay', latitude: -34.9011, longitude: -56.1645, timezone: 'America/Montevideo' },
-    { id: 'caracas', name: 'Caracas', country: 'Venezuela', latitude: 10.4806, longitude: -66.9036, timezone: 'America/Caracas' },
-    { id: 'quito', name: 'Quito', country: 'Ecuador', latitude: -0.1807, longitude: -78.4678, timezone: 'America/Guayaquil' },
-    { id: 'la-paz', name: 'La Paz', country: 'Bolivia', latitude: -16.5000, longitude: -68.1193, timezone: 'America/La_Paz' },
-    { id: 'asunción', name: 'Asunción', country: 'Paraguay', latitude: -25.2630, longitude: -57.5759, timezone: 'America/Asuncion' }
-  ];
-
   calculateSkyData(cityId: string, now: Date = new Date()): SkyData {
-    const city = this.getCityById(cityId) ?? this.cities[0];
+    const city = findCity(cityId) ?? CITIES[0];
     const { latitude, longitude, timezone } = city;
     const observer = new Observer(latitude, longitude, 0);
 
@@ -128,18 +97,6 @@ export class SkyDataService {
       moonset: riseSet(Body.Moon, -1),
       planetaryPositions: this.planetPositions(observer, now)
     };
-  }
-
-  getCities(): CityData[] {
-    return this.cities;
-  }
-
-  getCityById(cityId: string): CityData | undefined {
-    return this.cities.find(c => c.id === cityId);
-  }
-
-  getTimezone(cityId: string): string {
-    return this.getCityById(cityId)?.timezone ?? 'UTC';
   }
 
   private planetPositions(observer: Observer, now: Date): Record<Planet, PlanetPosition> {
