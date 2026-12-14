@@ -48,7 +48,7 @@ amanecer/
 │       ├── app.module.ts             # Root module
 │       ├── cities.ts                 # The one list of cities (name, country, region, coordinates, timezone)
 │       ├── i18n.service.ts           # Spanish / English text, and date, time and number formatting
-│       ├── city-selector/            # City list with Chile / South America tabs
+│       ├── city-selector/            # City list with Chile / South America tabs; dropdown on narrow screens
 │       │   └── city-selector.component.*
 │       └── sky-data/                 # Astronomical data display
 │           ├── sky-data.component.*
@@ -73,6 +73,7 @@ amanecer/
 ## Key Features
 
 - City selection with Chile and South America tabs; the selected city is highlighted in the list
+- Mobile layout: at 900px wide or less the sidebar stacks above the data, and the tabs and city list become one dropdown grouped into Chilean and South American cities, so the data sits right under the header. Picking a city in the dropdown also switches the tab to match. Spacing and text sizes shrink further at 768px.
 - Main heading with the city and country, plus its timezone and the local date
 - Astronomical data for today:
   - Dawn, sunrise, solar noon, sunset and dusk
