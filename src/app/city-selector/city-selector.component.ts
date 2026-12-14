@@ -30,9 +30,10 @@ export class CitySelectorComponent {
   }
 
   selectCity(cityId: string) {
-    const cities: City[] = this.chileSelected ? this.chileCities : this.otherCities;
-    const city = cities.find(c => c.id === cityId);
+    const city = CITIES.find(c => c.id === cityId);
     if (city) {
+      // The mobile dropdown can pick a city from either list, so keep the tab in step
+      this.chileSelected = city.country === 'Chile';
       this.selectedCity = city;
       this.citySelected.emit(cityId);
     }

@@ -178,6 +178,22 @@
 }
 
 @media (max-width: 768px) {
+  .sky-data-container {
+    padding: 15px;
+    margin-top: 15px;
+  }
+
+  .main-title {
+    font-size: 1.6em;
+    margin: 0 0 10px;
+  }
+
+  .moon-info,
+  .moon-times {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
   .sun-times {
     grid-template-columns: repeat(2, 1fr);
   }

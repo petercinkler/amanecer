@@ -1,6 +1,22 @@
 <div class="city-selector-container">
   <h1>{{ i18n.t('selectorTitle') }}</h1>
 
+  <label class="city-dropdown">
+    <span class="city-dropdown-label">{{ i18n.t('chooseCity') }}</span>
+    <select (change)="selectCity($any($event.target).value)">
+      <optgroup [label]="i18n.t('chileanCities')">
+        <option *ngFor="let city of chileCities" [value]="city.id" [selected]="city.id === selectedCity?.id">
+          {{ city.name }}
+        </option>
+      </optgroup>
+      <optgroup [label]="i18n.t('southAmericanCities')">
+        <option *ngFor="let city of otherCities" [value]="city.id" [selected]="city.id === selectedCity?.id">
+          {{ city.name }}, {{ i18n.country(city.country) }}
+        </option>
+      </optgroup>
+    </select>
+  </label>
+
   <div class="tabs">
     <button class="tab-btn" [class.active]="chileSelected" (click)="selectChile()">{{ i18n.t('tabChile') }}</button>
     <button class="tab-btn" [class.active]="!chileSelected" (click)="selectOther()">{{ i18n.t('tabSouthAmerica') }}</button>

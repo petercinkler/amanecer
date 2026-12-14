@@ -134,3 +134,42 @@ h1 {
 .compact-selector .city-category h2 {
   font-size: 1.1rem;
 }
+
+/* Dropdown chooser, shown instead of the tabs and list on narrow screens */
+.city-dropdown {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .city-selector-container {
+    padding: 0;
+  }
+
+  .city-selector-container h1,
+  .tabs,
+  .city-list {
+    display: none;
+  }
+
+  .city-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .city-dropdown-label {
+    color: #a0a0a0;
+    font-size: 0.95rem;
+  }
+
+  .city-dropdown select {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: 1rem;
+    border: 1px solid #3498db;
+    border-radius: 6px;
+    background: #ecf0f1;
+    color: #2c3e50;
+  }
+}
