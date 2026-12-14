@@ -11,31 +11,31 @@
 
   <div class="sun-times">
     <div class="time-card dawn-card">
-      <div class="icon">🌅</div>
+      <div class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 34H44"/><path stroke-dasharray="2 3" d="M16 35A8 8 0 0 0 32 35"/><path d="M27.5 30.5L31.1 26.9M24 29L24 24M20.5 30.5L16.9 26.9"/><path fill="currentColor" stroke="none" d="M10 7Q10 11 14 11Q10 11 10 15Q10 11 6 11Q10 11 10 7Z"/><path fill="currentColor" stroke="none" d="M38 5.5Q38 8 40.5 8Q38 8 38 10.5Q38 8 35.5 8Q38 8 38 5.5Z"/></svg></div>
       <div class="label">{{ i18n.t('dawn') }}</div>
       <div class="time">{{ time(skyData?.dawn) }}</div>
     </div>
 
     <div class="time-card sunrise-card">
-      <div class="icon">☀️</div>
+      <div class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 34H44"/><path d="M15 34A9 9 0 0 1 33 34"/><path d="M35.3 28.7L39.4 26.8M30.8 23.5L33.3 19.7M24 21.5L24 17M17.2 23.5L14.7 19.7M12.7 28.7L8.6 26.8"/><path d="M20 44L24 40L28 44"/></svg></div>
       <div class="label">{{ i18n.t('sunrise') }}</div>
       <div class="time">{{ time(skyData?.sunrise) }}</div>
     </div>
 
     <div class="time-card solar-noon-card">
-      <div class="icon">🌞</div>
+      <div class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 34H44"/><circle cx="24" cy="16" r="7"/><path d="M34.5 16L38 16M31.4 8.6L33.9 6.1M24 5.5L24 2M16.6 8.6L14.1 6.1M13.5 16L10 16M16.6 23.4L14.1 25.9M24 26.5L24 30M31.4 23.4L33.9 25.9"/><path stroke-dasharray="1.5 3" d="M24 28V33"/></svg></div>
       <div class="label">{{ i18n.t('solarNoon') }}</div>
       <div class="time">{{ time(skyData?.solarNoon) }}</div>
     </div>
 
     <div class="time-card sunset-card">
-      <div class="icon">🌇</div>
+      <div class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 34H44"/><path d="M15 34A9 9 0 0 1 33 34"/><path d="M35.3 28.7L39.4 26.8M30.8 23.5L33.3 19.7M24 21.5L24 17M17.2 23.5L14.7 19.7M12.7 28.7L8.6 26.8"/><path d="M20 40L24 44L28 40"/></svg></div>
       <div class="label">{{ i18n.t('sunset') }}</div>
       <div class="time">{{ time(skyData?.sunset) }}</div>
     </div>
 
     <div class="time-card dusk-card">
-      <div class="icon">🌆</div>
+      <div class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 34H44"/><path stroke-dasharray="2 3" d="M16 35A8 8 0 0 0 32 35"/><path fill="currentColor" stroke="none" d="M35 5A7 7 0 1 0 42.5 16A5.5 5.5 0 0 1 35 5Z"/><path fill="currentColor" stroke="none" d="M12 8.5Q12 12 15.5 12Q12 12 12 15.5Q12 12 8.5 12Q12 12 12 8.5Z"/><path fill="currentColor" stroke="none" d="M22 4Q22 6 24 6Q22 6 22 8Q22 6 20 6Q22 6 22 4Z"/></svg></div>
       <div class="label">{{ i18n.t('dusk') }}</div>
       <div class="time">{{ time(skyData?.dusk) }}</div>
     </div>
