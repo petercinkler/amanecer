@@ -1,7 +1,14 @@
 <div class="container">
   <div class="layout-wrapper">
     <div class="sidebar">
-      <h2 class="sidebar-title">🌅 Sky</h2>
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">🌅 {{ i18n.t('sidebarTitle') }}</h2>
+        <div class="lang-switch" role="group" [attr.aria-label]="i18n.t('language')">
+          <button *ngFor="let lang of languages" class="lang-btn"
+                  [class.active]="i18n.lang() === lang" [attr.aria-pressed]="i18n.lang() === lang"
+                  (click)="i18n.setLang(lang)">{{ lang | uppercase }}</button>
+        </div>
+      </div>
       <app-city-selector class="compact-selector" (citySelected)="citySelected($event)"></app-city-selector>
     </div>
     

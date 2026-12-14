@@ -1,31 +1,31 @@
 <div class="city-selector-container">
-  <h1>Astronomical Sky Data</h1>
-  
+  <h1>{{ i18n.t('selectorTitle') }}</h1>
+
   <div class="tabs">
-    <button class="tab-btn" [class.active]="chileSelected" (click)="selectChile()">Chile</button>
-    <button class="tab-btn" [class.active]="!chileSelected" (click)="selectOther()">South America</button>
+    <button class="tab-btn" [class.active]="chileSelected" (click)="selectChile()">{{ i18n.t('tabChile') }}</button>
+    <button class="tab-btn" [class.active]="!chileSelected" (click)="selectOther()">{{ i18n.t('tabSouthAmerica') }}</button>
   </div>
 
   <div class="city-list">
     <div class="city-category" *ngIf="chileSelected">
-      <h2>Chilean Cities</h2>
+      <h2>{{ i18n.t('chileanCities') }}</h2>
       <div class="city-item" *ngFor="let city of chileCities" (click)="selectCity(city.id)">
         <div class="city-info">
           <h3>{{ city.name }}</h3>
-          <p>{{ city.region }}</p>
-          <p class="coordinates">{{ formatCoordinates(city) }}</p>
+          <p>{{ i18n.region(city.region) }}</p>
+          <p class="coordinates">{{ i18n.coordinates(city.latitude, city.longitude) }}</p>
         </div>
         <div class="city-icon">📍</div>
       </div>
     </div>
 
     <div class="city-category" *ngIf="!chileSelected">
-      <h2>South American Cities</h2>
+      <h2>{{ i18n.t('southAmericanCities') }}</h2>
       <div class="city-item" *ngFor="let city of otherCities" (click)="selectCity(city.id)">
         <div class="city-info">
           <h3>{{ city.name }}</h3>
-          <p>{{ city.country }} - {{ city.region }}</p>
-          <p class="coordinates">{{ formatCoordinates(city) }}</p>
+          <p>{{ i18n.country(city.country) }} - {{ i18n.region(city.region) }}</p>
+          <p class="coordinates">{{ i18n.coordinates(city.latitude, city.longitude) }}</p>
         </div>
         <div class="city-icon">📍</div>
       </div>
@@ -33,12 +33,12 @@
   </div>
 
   <div class="selected-city" *ngIf="selectedCity">
-    <h2>Selected City</h2>
+    <h2>{{ i18n.t('selectedCity') }}</h2>
     <div class="selected-info">
       <span class="selected-name">{{ selectedCity.name }}</span>
-      <span class="selected-country">{{ selectedCity.country }}</span>
+      <span class="selected-country">{{ i18n.country(selectedCity.country) }}</span>
     </div>
-    <p>Timezone: {{ selectedCity.timezone }}</p>
-    <button class="refresh-btn" (click)="selectCity(selectedCity.id)">🔄 Refresh Data</button>
+    <p>{{ i18n.t('timezone') }}: {{ selectedCity.timezone }}</p>
+    <button class="refresh-btn" (click)="selectCity(selectedCity.id)">🔄 {{ i18n.t('refresh') }}</button>
   </div>
 </div>

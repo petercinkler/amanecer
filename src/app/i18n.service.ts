@@ -1,0 +1,182 @@
+import { Injectable, signal } from '@angular/core';
+
+export type Lang = 'en' | 'es';
+
+const STORAGE_KEY = 'amanecer.lang';
+
+const en = {
+  ui: {
+    appTitle: 'Astronomical Sky',
+    sidebarTitle: 'Sky',
+    selectorTitle: 'Astronomical Sky Data',
+    tabChile: 'Chile',
+    tabSouthAmerica: 'South America',
+    chileanCities: 'Chilean Cities',
+    southAmericanCities: 'South American Cities',
+    selectedCity: 'Selected City',
+    timezone: 'Timezone',
+    refresh: 'Refresh Data',
+    loading: 'Loading astronomical data...',
+    loadError: 'Failed to load astronomical data',
+    dawn: 'Dawn',
+    sunrise: 'Sunrise',
+    solarNoon: 'Solar Noon',
+    sunset: 'Sunset',
+    dusk: 'Dusk',
+    dayLength: 'Day Length',
+    moonPhase: 'Moon Phase',
+    illuminated: '{pct}% illuminated',
+    moonrise: 'Rise',
+    moonset: 'Set',
+    planetaryPositions: 'Planetary Positions',
+    language: 'Language'
+  },
+  phases: ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous',
+           'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'],
+  planets: { mercury: 'Mercury', venus: 'Venus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn' } as Record<string, string>,
+  visibility: { morning: 'Morning', evening: 'Evening', daytime: 'Daytime' } as Record<string, string>,
+  regions: { central: 'Central', north: 'North', south: 'South', west: 'West' } as Record<string, string>,
+  countries: {} as Record<string, string>,
+  hemispheres: { N: 'N', S: 'S', E: 'E', W: 'W' }
+};
+
+export type UiKey = keyof typeof en.ui;
+type Dictionary = typeof en;
+
+const es: Dictionary = {
+  ui: {
+    appTitle: 'Cielo Astronómico',
+    sidebarTitle: 'Cielo',
+    selectorTitle: 'Datos del Cielo Astronómico',
+    tabChile: 'Chile',
+    tabSouthAmerica: 'Sudamérica',
+    chileanCities: 'Ciudades de Chile',
+    southAmericanCities: 'Ciudades de Sudamérica',
+    selectedCity: 'Ciudad seleccionada',
+    timezone: 'Zona horaria',
+    refresh: 'Actualizar datos',
+    loading: 'Cargando datos astronómicos...',
+    loadError: 'No se pudieron cargar los datos astronómicos',
+    dawn: 'Alba',
+    sunrise: 'Salida del sol',
+    solarNoon: 'Mediodía solar',
+    sunset: 'Puesta del sol',
+    dusk: 'Anochecer',
+    dayLength: 'Duración del día',
+    moonPhase: 'Fase lunar',
+    illuminated: '{pct}% iluminada',
+    moonrise: 'Salida',
+    moonset: 'Puesta',
+    planetaryPositions: 'Posiciones planetarias',
+    language: 'Idioma'
+  },
+  phases: ['Luna nueva', 'Luna creciente', 'Cuarto creciente', 'Gibosa creciente',
+           'Luna llena', 'Gibosa menguante', 'Cuarto menguante', 'Luna menguante'],
+  planets: { mercury: 'Mercurio', venus: 'Venus', mars: 'Marte', jupiter: 'Júpiter', saturn: 'Saturno' },
+  visibility: { morning: 'Matutino', evening: 'Vespertino', daytime: 'Diurno' },
+  regions: { central: 'Centro', north: 'Norte', south: 'Sur', west: 'Oeste' },
+  countries: { Peru: 'Perú', Brazil: 'Brasil' },
+  hemispheres: { N: 'N', S: 'S', E: 'E', W: 'O' }
+};
+
+const dictionaries: Record<Lang, Dictionary> = { en, es };
+const locales: Record<Lang, string> = { en: 'en-US', es: 'es-CL' };
+
+@Injectable({
+  providedIn: 'root'
+})
+export class I18nService {
+  readonly lang = signal<Lang>(this.initialLang());
+
+  constructor() {
+    this.applyToDocument();
+  }
+
+  setLang(lang: Lang) {
+    this.lang.set(lang);
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // Storage can be unavailable (private mode); the choice just won't persist
+    }
+    this.applyToDocument();
+  }
+
+  t(key: UiKey, params: Record<string, string | number> = {}): string {
+    return this.dict.ui[key].replace(/\{(\w+)\}/g, (_, name) => String(params[name] ?? ''));
+  }
+
+  phase(index: number): string {
+    return this.dict.phases[index] ?? '';
+  }
+
+  planet(id: string): string {
+    return this.dict.planets[id] ?? id;
+  }
+
+  visibility(id: string): string {
+    return this.dict.visibility[id] ?? id;
+  }
+
+  region(region: string): string {
+    return this.dict.regions[region.toLowerCase()] ?? region;
+  }
+
+  country(country: string): string {
+    return this.dict.countries[country] ?? country;
+  }
+
+  // Negative latitude is south, negative longitude is west
+  coordinates(latitude: number, longitude: number): string {
+    const h = this.dict.hemispheres;
+    const num = (n: number) => Math.abs(n).toLocaleString(this.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `Lat: ${num(latitude)}° ${latitude < 0 ? h.S : h.N}, Lon: ${num(longitude)}° ${longitude < 0 ? h.W : h.E}`;
+  }
+
+  // English: "6:28 am"; Spanish (Chile): "06:28"
+  time(date: Date | undefined, timeZone: string): string {
+    if (!date) return '—';
+    if (this.lang() === 'es') {
+      return date.toLocaleTimeString(this.locale, { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    }
+    return date
+      .toLocaleTimeString(this.locale, { timeZone, hour: 'numeric', minute: '2-digit', hour12: true })
+      .replace('AM', 'am')
+      .replace('PM', 'pm');
+  }
+
+  // A calendar date given as year, month (1-12) and day
+  date(year: number, month: number, day: number): string {
+    return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString(this.locale, {
+      timeZone: 'UTC', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+  }
+
+  duration(totalMinutes: number | undefined): string {
+    if (totalMinutes === undefined) return '—';
+    return `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`;
+  }
+
+  get locale(): string {
+    return locales[this.lang()];
+  }
+
+  private get dict(): Dictionary {
+    return dictionaries[this.lang()];
+  }
+
+  private initialLang(): Lang {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'en' || saved === 'es') return saved;
+    } catch {
+      // Ignore unavailable storage
+    }
+    return navigator.language?.toLowerCase().startsWith('es') ? 'es' : 'en';
+  }
+
+  private applyToDocument() {
+    document.documentElement.lang = this.lang();
+    document.title = this.t('appTitle');
+  }
+}

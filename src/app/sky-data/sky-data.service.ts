@@ -1,26 +1,25 @@
 import { Injectable } from '@angular/core';
 import * as SunCalc from 'suncalc';
 
+export type Planet = 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn';
+export type Visibility = 'morning' | 'evening' | 'daytime';
+
+// Raw values; the page formats them for the chosen language.
+// A missing time means the event doesn't happen that local day.
 export interface SkyData {
-  date: string;
-  dawn: string;
-  sunrise: string;
-  sunset: string;
-  dusk: string;
-  dayLength: string;
-  moonPhase: string;
-  moonIllumination: number;
-  moonrise: string;
-  moonset: string;
-  planetaryPositions: {
-    mercury: string;
-    venus: string;
-    mars: string;
-    jupiter: string;
-    saturn: string;
-  };
-  solarNoon: string;
   timezone: string;
+  localDate: { year: number; month: number; day: number };
+  dawn?: Date;
+  sunrise?: Date;
+  solarNoon?: Date;
+  sunset?: Date;
+  dusk?: Date;
+  dayLengthMinutes?: number;
+  moonPhaseIndex: number; // 0 = new moon ... 4 = full moon ... 7 = waning crescent
+  moonIllumination: number; // percent
+  moonrise?: Date;
+  moonset?: Date;
+  planetaryPositions: Record<Planet, Visibility>;
 }
 
 export interface CityData {
@@ -33,7 +32,6 @@ export interface CityData {
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
-const NO_EVENT = '—';
 
 @Injectable({
   providedIn: 'root'
@@ -78,24 +76,26 @@ export class SkyDataService {
     const moon = SunCalc.getMoonIllumination(now);
     const { rise: moonrise, set: moonset } = this.moonTimes(localMidnight, lat, lon);
 
-    const fmt = (d: Date | undefined) => this.formatTime(d, timezone);
+    const sunrise = this.valid(sun.sunrise);
+    const sunset = this.valid(sun.sunset);
 
     return {
-      date: new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', {
-        timeZone: 'UTC', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-      }),
-      dawn: fmt(sun.dawn),
-      sunrise: fmt(sun.sunrise),
-      solarNoon: fmt(sun.solarNoon),
-      sunset: fmt(sun.sunset),
-      dusk: fmt(sun.dusk),
-      dayLength: this.formatDuration(sun.sunrise, sun.sunset),
-      moonPhase: this.phaseName(moon.phase),
+      timezone,
+      localDate: { year, month, day },
+      dawn: this.valid(sun.dawn),
+      sunrise,
+      solarNoon: this.valid(sun.solarNoon),
+      sunset,
+      dusk: this.valid(sun.dusk),
+      dayLengthMinutes: sunrise && sunset
+        ? Math.round((sunset.getTime() - sunrise.getTime()) / 60000)
+        : undefined,
+      // SunCalc phase: 0 = new, 0.25 = first quarter, 0.5 = full, 0.75 = last quarter
+      moonPhaseIndex: Math.round(moon.phase * 8) % 8,
       moonIllumination: Math.round(moon.fraction * 100),
-      moonrise: fmt(moonrise),
-      moonset: fmt(moonset),
-      planetaryPositions: this.getPlanetaryPositions(),
-      timezone
+      moonrise,
+      moonset,
+      planetaryPositions: this.getPlanetaryPositions()
     };
   }
 
@@ -127,26 +127,9 @@ export class SkyDataService {
     return { rise: first(rises), set: first(sets) };
   }
 
-  // SunCalc phase: 0 = new, 0.25 = first quarter, 0.5 = full, 0.75 = last quarter
-  private phaseName(phase: number): string {
-    const names = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous',
-                   'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
-    return names[Math.round(phase * 8) % 8];
-  }
-
-  private formatTime(date: Date | undefined, timeZone: string): string {
-    if (!date || isNaN(date.getTime())) return NO_EVENT; // e.g. no twilight end near the poles
-    return date
-      .toLocaleTimeString('en-US', { timeZone, hour: 'numeric', minute: '2-digit', hour12: true })
-      .replace('AM', 'am')
-      .replace('PM', 'pm');
-  }
-
-  private formatDuration(start: Date, end: Date): string {
-    const ms = end.getTime() - start.getTime();
-    if (isNaN(ms)) return NO_EVENT;
-    const totalMinutes = Math.round(ms / 60000);
-    return `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`;
+  // SunCalc returns an invalid Date when an event doesn't occur (e.g. no twilight end near the poles)
+  private valid(date: Date | undefined): Date | undefined {
+    return date && !isNaN(date.getTime()) ? date : undefined;
   }
 
   private localDateParts(date: Date, timeZone: string): { year: number; month: number; day: number } {
@@ -169,20 +152,14 @@ export class SkyDataService {
     return wallClock - Math.floor(date.getTime() / 1000) * 1000;
   }
 
-  private getPlanetaryPositions(): {
-    mercury: string;
-    venus: string;
-    mars: string;
-    jupiter: string;
-    saturn: string;
-  } {
+  private getPlanetaryPositions(): Record<Planet, Visibility> {
     // Placeholder: SunCalc only covers the Sun and Moon
     return {
-      mercury: 'Morning',
-      venus: 'Evening',
-      mars: 'Morning',
-      jupiter: 'Daytime',
-      saturn: 'Morning'
+      mercury: 'morning',
+      venus: 'evening',
+      mars: 'morning',
+      jupiter: 'daytime',
+      saturn: 'morning'
     };
   }
 }

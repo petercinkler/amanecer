@@ -1,75 +1,82 @@
-# Astronomical Sky
+# Cielo Astronómico
 
-> Aplicación Angular que muestra amanecer, atardecer y datos astronómicos de ciudades de Chile y Sudamérica.
+Aplicación Angular que muestra amanecer, atardecer y datos astronómicos de ciudades de Chile y Sudamérica.
 
-An Angular web application that displays astronomical information for cities in South America, with special emphasis on Chile.
+## Funcionalidades
 
-## Features
+- Selección de ciudades, con énfasis en las ciudades de Chile
+- Datos astronómicos del día, en la hora local de cada ciudad:
+  - Alba, salida y puesta del sol
+  - Anochecer
+  - Duración del día
+  - Fase lunar, porcentaje iluminado, salida y puesta de la luna
+  - Posiciones planetarias (por ahora, valores de ejemplo)
+  - Mediodía solar
+- Interfaz en español e inglés: el idioma se elige según el navegador y se puede cambiar con el botón ES / EN
 
-- Select cities from a dropdown with focus on Chilean cities
-- View astronomical data including:
-  - Dawn, sunrise, and sunset times
-  - Dusk times
-  - Day length
-  - Moon phase and illumination
-  - Planetary positions
-  - Solar noon time
+Los datos del sol y la luna se calculan con la biblioteca [SunCalc](https://github.com/mourner/suncalc).
 
-## Getting Started
+## Primeros pasos
 
-### Prerequisites
+### Requisitos
 
 - Node.js (v18+)
 - Angular CLI (v18+)
 
-### Installation
+### Instalación
 
 ```bash
 npm install
 ```
 
-### Development server
+### Servidor de desarrollo
 
 ```bash
 npm start
 ```
 
-Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Abre `http://localhost:4200/`. La aplicación se recarga automáticamente al modificar cualquier archivo fuente.
 
-### Build
+### Compilación
 
 ```bash
 npm run build
 ```
 
-### Test
+### Pruebas
 
 ```bash
 npm test
 ```
 
-## Project Structure
+## Estructura del proyecto
 
 ```
 src/
 ├── app/
-│   ├── app.component.ts          # Main app component
-│   ├── app.module.ts             # Main module
-│   ├── city-selector/            # City selection component
+│   ├── app.component.ts          # Componente principal
+│   ├── app.module.ts             # Módulo principal
+│   ├── i18n.service.ts           # Traducciones (español / inglés) y formato de fechas y horas
+│   ├── city-selector/            # Componente de selección de ciudad
 │   │   ├── city-selector.component.ts
 │   │   ├── city-selector.component.html
 │   │   └── city-selector.component.css
-│   └── sky-data/                 # Astronomical data display component
+│   └── sky-data/                 # Componente de datos astronómicos
 │       ├── sky-data.component.ts
 │       ├── sky-data.component.html
-│       └── sky-data.component.css
+│       ├── sky-data.component.css
+│       └── sky-data.service.ts   # Cálculos del sol y la luna
 └── index.html
 ```
 
-## Planned Enhancements
+## Mejoras planificadas
 
-- Integration with astronomical API for real-time data
-- End-to-end testing
-- Dark/Light mode toggle
-- Map visualization of selected city
-- Weather data integration
+- Posiciones planetarias reales
+- Pruebas end-to-end
+- Modo claro / oscuro
+- Mapa de la ciudad seleccionada
+- Integración de datos meteorológicos
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).

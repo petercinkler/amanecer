@@ -1,81 +1,81 @@
 <div class="sky-data-container">
-  <h1 class="main-title">🌅 Astronomical Sky</h1>
-  <div class="loading" *ngIf="loading">Loading astronomical data...</div>
-  <div class="error" *ngIf="error">{{ error }}</div>
+  <h1 class="main-title">🌅 {{ i18n.t('appTitle') }}</h1>
+  <div class="loading" *ngIf="loading">{{ i18n.t('loading') }}</div>
+  <div class="error" *ngIf="error">{{ i18n.t(error) }}</div>
 
   <div class="city-info" *ngIf="skyData && !loading && !error">
     <h2>{{ skyData.timezone }}</h2>
-    <p class="date">{{ skyData.date }}</p>
+    <p class="date">{{ i18n.date(skyData.localDate.year, skyData.localDate.month, skyData.localDate.day) }}</p>
   </div>
 
   <div class="sun-times">
     <div class="time-card dawn-card">
       <div class="icon">🌅</div>
-      <div class="label">Dawn</div>
-      <div class="time">{{ skyData?.dawn }}</div>
+      <div class="label">{{ i18n.t('dawn') }}</div>
+      <div class="time">{{ time(skyData?.dawn) }}</div>
     </div>
-    
+
     <div class="time-card sunrise-card">
       <div class="icon">☀️</div>
-      <div class="label">Sunrise</div>
-      <div class="time">{{ skyData?.sunrise }}</div>
+      <div class="label">{{ i18n.t('sunrise') }}</div>
+      <div class="time">{{ time(skyData?.sunrise) }}</div>
     </div>
-    
+
     <div class="time-card solar-noon-card">
       <div class="icon">🌞</div>
-      <div class="label">Solar Noon</div>
-      <div class="time">{{ skyData?.solarNoon }}</div>
+      <div class="label">{{ i18n.t('solarNoon') }}</div>
+      <div class="time">{{ time(skyData?.solarNoon) }}</div>
     </div>
-    
+
     <div class="time-card sunset-card">
       <div class="icon">🌇</div>
-      <div class="label">Sunset</div>
-      <div class="time">{{ skyData?.sunset }}</div>
+      <div class="label">{{ i18n.t('sunset') }}</div>
+      <div class="time">{{ time(skyData?.sunset) }}</div>
     </div>
-    
+
     <div class="time-card dusk-card">
       <div class="icon">🌆</div>
-      <div class="label">Dusk</div>
-      <div class="time">{{ skyData?.dusk }}</div>
+      <div class="label">{{ i18n.t('dusk') }}</div>
+      <div class="time">{{ time(skyData?.dusk) }}</div>
     </div>
   </div>
 
   <div class="day-length">
     <div class="card">
       <div class="icon">📏</div>
-      <div class="label">Day Length</div>
-      <div class="value">{{ skyData?.dayLength }}</div>
+      <div class="label">{{ i18n.t('dayLength') }}</div>
+      <div class="value">{{ skyData ? i18n.duration(skyData.dayLengthMinutes) : '' }}</div>
     </div>
   </div>
 
   <div class="moon-section">
     <div class="card">
-      <div class="label">Moon Phase</div>
-      <div class="moon-info">
-        <span class="phase">{{ skyData?.moonPhase }}</span>
-        <span class="illumination">{{ skyData?.moonIllumination }}% illuminated</span>
+      <div class="label">{{ i18n.t('moonPhase') }}</div>
+      <div class="moon-info" *ngIf="skyData">
+        <span class="phase">{{ i18n.phase(skyData.moonPhaseIndex) }}</span>
+        <span class="illumination">{{ i18n.t('illuminated', { pct: skyData.moonIllumination }) }}</span>
       </div>
       <div class="moon-times">
-        <span>Rise: {{ skyData?.moonrise }}</span>
-        <span>Set: {{ skyData?.moonset }}</span>
+        <span>{{ i18n.t('moonrise') }}: {{ time(skyData?.moonrise) }}</span>
+        <span>{{ i18n.t('moonset') }}: {{ time(skyData?.moonset) }}</span>
       </div>
     </div>
   </div>
 
   <div class="planets-section">
-    <h3>🪐 Planetary Positions</h3>
+    <h3>🪐 {{ i18n.t('planetaryPositions') }}</h3>
     <div class="planets-grid">
-      <div class="planet" *ngFor="let planet of ['mercury', 'venus', 'mars', 'jupiter', 'saturn']">
+      <div class="planet" *ngFor="let planet of planets">
         <div class="planet-emoji">{{ getPlanetaryEmoji(planet) }}</div>
-        <div class="planet-name">{{ planet | uppercase }}</div>
-        <div class="planet-position">{{ skyData?.planetaryPositions[planet] }}</div>
+        <div class="planet-name">{{ i18n.planet(planet) | uppercase }}</div>
+        <div class="planet-position">{{ skyData ? i18n.visibility(skyData.planetaryPositions[planet]) : '' }}</div>
       </div>
     </div>
   </div>
 
   <div class="actions">
     <button class="refresh-btn" (click)="refreshData()" [disabled]="loading">
-      🔄 Refresh Data
+      🔄 {{ i18n.t('refresh') }}
     </button>
   </div>
 </div>

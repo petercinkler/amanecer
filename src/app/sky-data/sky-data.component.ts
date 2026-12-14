@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { SkyData, SkyDataService } from './sky-data.service';
+import { Planet, SkyData, SkyDataService } from './sky-data.service';
+import { I18nService, UiKey } from '../i18n.service';
 
 @Component({
   selector: 'app-sky-data',
@@ -10,9 +11,10 @@ export class SkyDataComponent implements OnInit, OnChanges {
   @Input() selectedCityId: string = 'santiago';
   skyData: SkyData | null = null;
   loading = false;
-  error: string | null = null;
+  error: UiKey | null = null;
+  readonly planets: Planet[] = ['mercury', 'venus', 'mars', 'jupiter', 'saturn'];
 
-  constructor(private skyDataService: SkyDataService) {}
+  constructor(private skyDataService: SkyDataService, public i18n: I18nService) {}
 
   ngOnInit() {
     this.loadSkyData();
@@ -35,13 +37,18 @@ export class SkyDataComponent implements OnInit, OnChanges {
         this.loading = false;
       }, 300);
     } catch (e) {
-      this.error = 'Failed to load astronomical data';
+      this.error = 'loadError';
       this.loading = false;
     }
   }
 
   refreshData() {
     this.loadSkyData();
+  }
+
+  // Times are shown in the city's own timezone
+  time(date: Date | undefined): string {
+    return this.skyData ? this.i18n.time(date, this.skyData.timezone) : '';
   }
 
   getPlanetaryEmoji(planet: string): string {

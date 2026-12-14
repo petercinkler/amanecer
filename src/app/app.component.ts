@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { I18nService, Lang } from './i18n.service';
 
 @Component({
   selector: 'app-root',
@@ -6,8 +7,10 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'Astronomical Sky - South America City Selector';
   selectedCityId: string = 'santiago';
+  readonly languages: Lang[] = ['es', 'en'];
+
+  constructor(public i18n: I18nService) {}
 
   citySelected(cityId: string) {
     this.selectedCityId = cityId;

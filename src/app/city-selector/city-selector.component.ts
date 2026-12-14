@@ -1,4 +1,5 @@
 import { Component, Output, EventEmitter } from '@angular/core';
+import { I18nService } from '../i18n.service';
 
 interface City {
   id: string;
@@ -49,6 +50,8 @@ export class CitySelectorComponent {
   ];
 
   // Default to Santiago, so start on the Chile tab
+  constructor(public i18n: I18nService) {}
+
   chileSelected = true;
   selectedCity: City | null = this.chileCities[0];
 
@@ -69,21 +72,5 @@ export class CitySelectorComponent {
       this.selectedCity = city;
       this.citySelected.emit(cityId);
     }
-  }
-
-  // Negative latitude is south, negative longitude is west
-  formatCoordinates(city: City): string {
-    const lat = `${Math.abs(city.latitude).toFixed(2)}° ${city.latitude < 0 ? 'S' : 'N'}`;
-    const lon = `${Math.abs(city.longitude).toFixed(2)}° ${city.longitude < 0 ? 'W' : 'E'}`;
-    return `Lat: ${lat}, Lon: ${lon}`;
-  }
-
-  getRegionName(region: string): string {
-    return region.charAt(0).toUpperCase() + region.slice(1);
-  }
-
-  getSelectedCityInfo(): string {
-    if (!this.selectedCity) return '';
-    return `${this.selectedCity.name}, ${this.selectedCity.country} (${this.getRegionName(this.selectedCity.region)})`;
   }
 }
