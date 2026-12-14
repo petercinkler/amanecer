@@ -13,7 +13,7 @@
         <div class="city-info">
           <h3>{{ city.name }}</h3>
           <p>{{ city.region }}</p>
-          <p class="coordinates">Lat: {{ city.latitude | number:'1.2-2' }}° S, Lon: {{ city.longitude | number:'1.2-2' }}° W</p>
+          <p class="coordinates">{{ formatCoordinates(city) }}</p>
         </div>
         <div class="city-icon">📍</div>
       </div>
@@ -25,7 +25,7 @@
         <div class="city-info">
           <h3>{{ city.name }}</h3>
           <p>{{ city.country }} - {{ city.region }}</p>
-          <p class="coordinates">Lat: {{ city.latitude | number:'1.2-2' }}° {{ city.latitude > 0 ? 'N' : 'S' }}, Lon: {{ city.longitude | number:'1.2-2' }}° {{ city.longitude > 0 ? 'W' : 'E' }}</p>
+          <p class="coordinates">{{ formatCoordinates(city) }}</p>
         </div>
         <div class="city-icon">📍</div>
       </div>

@@ -43,7 +43,7 @@ export class CitySelectorComponent {
     { id: 'buenos-aires', name: 'Buenos Aires', country: 'Argentina', region: 'South', latitude: -34.6037, longitude: -58.3816, timezone: 'America/Argentina/Buenos_Aires' },
     { id: 'montevideo', name: 'Montevideo', country: 'Uruguay', region: 'South', latitude: -34.9011, longitude: -56.1645, timezone: 'America/Montevideo' },
     { id: 'caracas', name: 'Caracas', country: 'Venezuela', region: 'North', latitude: 10.4806, longitude: -66.9036, timezone: 'America/Caracas' },
-    { id: 'quito', name: 'Quito', country: 'Ecuador', region: 'West', latitude: -0.1807, longitude: -78.4678, timezone: 'America/Quiito' },
+    { id: 'quito', name: 'Quito', country: 'Ecuador', region: 'West', latitude: -0.1807, longitude: -78.4678, timezone: 'America/Guayaquil' },
     { id: 'la-paz', name: 'La Paz', country: 'Bolivia', region: 'West', latitude: -16.5000, longitude: -68.1193, timezone: 'America/La_Paz' },
     { id: 'asunción', name: 'Asunción', country: 'Paraguay', region: 'South', latitude: -25.2630, longitude: -57.5759, timezone: 'America/Asuncion' }
   ];
@@ -69,6 +69,13 @@ export class CitySelectorComponent {
       this.selectedCity = city;
       this.citySelected.emit(cityId);
     }
+  }
+
+  // Negative latitude is south, negative longitude is west
+  formatCoordinates(city: City): string {
+    const lat = `${Math.abs(city.latitude).toFixed(2)}° ${city.latitude < 0 ? 'S' : 'N'}`;
+    const lon = `${Math.abs(city.longitude).toFixed(2)}° ${city.longitude < 0 ? 'W' : 'E'}`;
+    return `Lat: ${lat}, Lon: ${lon}`;
   }
 
   getRegionName(region: string): string {

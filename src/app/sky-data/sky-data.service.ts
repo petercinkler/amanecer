@@ -49,7 +49,7 @@ export class SkyDataService {
     { id: 'buenos-aires', name: 'Buenos Aires', timezone: 'America/Argentina/Buenos_Aires' },
     { id: 'montevideo', name: 'Montevideo', timezone: 'America/Montevideo' },
     { id: 'caracas', name: 'Caracas', timezone: 'America/Caracas' },
-    { id: 'quito', name: 'Quito', timezone: 'America/Quiito' },
+    { id: 'quito', name: 'Quito', timezone: 'America/Guayaquil' },
     { id: 'la-paz', name: 'La Paz', timezone: 'America/La_Paz' },
     { id: 'asunción', name: 'Asunción', timezone: 'America/Asuncion' }
   ];
@@ -202,7 +202,7 @@ export class SkyDataService {
       'buenos-aires': 'America/Argentina/Buenos_Aires',
       'montevideo': 'America/Montevideo',
       'caracas': 'America/Caracas',
-      'quito': 'America/Quiito',
+      'quito': 'America/Guayaquil',
       'la-paz': 'America/La_Paz',
       'asunción': 'America/Asuncion'
     };
