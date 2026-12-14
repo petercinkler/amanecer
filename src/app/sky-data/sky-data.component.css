@@ -177,31 +177,6 @@
   font-size: 0.75em;
 }
 
-.actions {
-  text-align: center;
-}
-
-.refresh-btn {
-  background: #e94560;
-  color: white;
-  border: none;
-  padding: 12px 30px;
-  border-radius: 25px;
-  font-size: 1em;
-  cursor: pointer;
-  transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.refresh-btn:hover:not(:disabled) {
-  background: #ff6b8b;
-  transform: translateY(-2px);
-}
-
-.refresh-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
 @media (max-width: 768px) {
   .sun-times {
     grid-template-columns: repeat(2, 1fr);

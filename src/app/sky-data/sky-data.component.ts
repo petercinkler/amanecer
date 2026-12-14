@@ -42,10 +42,6 @@ export class SkyDataComponent implements OnInit, OnChanges {
     }
   }
 
-  refreshData() {
-    this.loadSkyData();
-  }
-
   // Times are shown in the city's own timezone
   time(date: Date | undefined): string {
     return this.skyData ? this.i18n.time(date, this.skyData.timezone) : '';
